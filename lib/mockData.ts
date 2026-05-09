@@ -7,6 +7,8 @@ export interface Zone {
   color: string;
 }
 
+export type BuildingKind = 'academic' | 'admin' | 'teaching' | 'student' | 'parking' | 'stadium' | 'datacenter';
+
 export interface Building {
   id: string;
   name: string;
@@ -14,6 +16,7 @@ export interface Building {
   floors: number;
   footprint: [number, number];
   pos: [number, number];
+  kind?: BuildingKind;
 }
 
 export interface Floor {
@@ -125,18 +128,21 @@ function buildMockData(): MockData {
   };
 
   const BUILDINGS: Building[] = [
-    { id: 'A',         name: 'Block A',   zone: 'academic',    floors: 4, footprint: [14, 10], pos: [-30,  18] },
-    { id: 'B',         name: 'Block B',   zone: 'academic',    floors: 4, footprint: [14, 10], pos: [-30,   2] },
-    { id: 'C',         name: 'Block C',   zone: 'academic',    floors: 4, footprint: [14, 10], pos: [-30, -14] },
-    { id: 'Scolarite', name: 'Scolarité', zone: 'academic',    floors: 2, footprint: [12,  8], pos: [-12, -22] },
-    { id: 'E',         name: 'Block E',   zone: 'admin',       floors: 3, footprint: [16, 12], pos: [ 10,  20] },
-    { id: 'I',         name: 'Block I',   zone: 'teaching',    floors: 3, footprint: [14, 10], pos: [ 12,   2] },
-    { id: 'J',         name: 'Block J',   zone: 'teaching',    floors: 3, footprint: [14, 10], pos: [ 28,   2] },
-    { id: 'K',         name: 'Block K',   zone: 'teaching',    floors: 3, footprint: [14, 10], pos: [ 28, -14] },
-    { id: 'H',         name: 'Block H',   zone: 'independent', floors: 2, footprint: [10,  8], pos: [ -8,  26] },
-    { id: 'M',         name: 'Block M',   zone: 'independent', floors: 2, footprint: [10,  8], pos: [ 30,  22] },
-    { id: 'G',         name: 'Block G',   zone: 'independent', floors: 2, footprint: [10,  8], pos: [ 38, -26] },
-    { id: 'D',         name: 'Block D',   zone: 'mixed',       floors: 4, footprint: [16, 12], pos: [ -8, -28] },
+    { id: 'A',         name: 'Block A',     zone: 'academic',    kind: 'academic', floors: 4, footprint: [14, 10], pos: [-30,  18] },
+    { id: 'B',         name: 'Block B',     zone: 'academic',    kind: 'academic', floors: 4, footprint: [14, 10], pos: [-30,   2] },
+    { id: 'C',         name: 'Block C',     zone: 'academic',    kind: 'academic', floors: 4, footprint: [14, 10], pos: [-30, -14] },
+    { id: 'Scolarite', name: 'Scolarité',   zone: 'academic',    kind: 'admin',    floors: 2, footprint: [12,  8], pos: [-12, -22] },
+    { id: 'E',         name: 'Block E',     zone: 'admin',       kind: 'admin',    floors: 3, footprint: [16, 12], pos: [ 10,  20] },
+    { id: 'I',         name: 'Block I',     zone: 'teaching',    kind: 'teaching', floors: 3, footprint: [14, 10], pos: [ 12,   2] },
+    { id: 'J',         name: 'Block J',     zone: 'teaching',    kind: 'teaching', floors: 3, footprint: [14, 10], pos: [ 28,   2] },
+    { id: 'K',         name: 'Block K',     zone: 'teaching',    kind: 'teaching', floors: 3, footprint: [14, 10], pos: [ 28, -14] },
+    { id: 'H',         name: 'Block H',     zone: 'independent', kind: 'student',  floors: 2, footprint: [10,  8], pos: [ -8,  26] },
+    { id: 'M',         name: 'Block M',     zone: 'independent', kind: 'student',  floors: 2, footprint: [10,  8], pos: [ 30,  22] },
+    { id: 'G',         name: 'Block G',     zone: 'independent', kind: 'student',  floors: 2, footprint: [10,  8], pos: [ 38, -26] },
+    { id: 'D',         name: 'Block D',     zone: 'mixed',       kind: 'student',  floors: 4, footprint: [16, 12], pos: [ -8, -28] },
+    { id: 'Stadium',   name: 'Stadium',     zone: 'independent', kind: 'stadium',  floors: 1, footprint: [22, 16], pos: [  8,  -28] },
+    { id: 'Parking',   name: 'Parking Lot', zone: 'mixed',       kind: 'parking',  floors: 1, footprint: [20, 12], pos: [-30,  30] },
+    { id: 'DC',        name: 'Data Center', zone: 'admin',       kind: 'datacenter', floors: 2, footprint: [12, 10], pos: [ 30,  30] },
   ];
 
   const ROOM_TYPES = ['Classroom', 'Lab', 'Office', 'Amphi', 'Lounge', 'Restaurant', 'Server Room', 'Storage', 'Open Hall'];
